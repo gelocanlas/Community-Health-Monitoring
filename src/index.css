@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", serif;
+  
+  --color-primary: #5A5A40;
+  --color-success: #8E9E82;
+  --color-danger: #c25c4d;
+  --color-bg-base: #f5f5f0;
+  --color-border-base: #d1d1c4;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-[#1a1a14] transition-colors duration-300;
+  }
+
+  /* High Contrast Mode */
+  .high-contrast {
+    @apply bg-black text-yellow-400!;
+  }
+  .high-contrast .bg-white,
+  .high-contrast .bg-bg-base,
+  .high-contrast .bg-slate-50 {
+    @apply bg-zinc-900 border border-yellow-400!;
+  }
+  .high-contrast .text-primary,
+  .high-contrast .text-[#1a1a14],
+  .high-contrast .text-slate-900,
+  .high-contrast .text-slate-600 {
+    @apply text-yellow-400!;
+  }
+  .high-contrast button {
+    @apply border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black!;
+  }
+
+  /* Large Text Mode */
+  .large-text {
+    font-size: 1.15rem;
+  }
+  .large-text h1 { font-size: 2.75rem; }
+  .large-text h2 { font-size: 2rem; }
+  .large-text .stat-val { font-size: 2.25rem; }
+
+  /* Hide scrollbars but allow scrolling */
+  .invisible-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .invisible-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+    -webkit-overflow-scrolling: touch;
+  }
+}
